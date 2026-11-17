@@ -1,0 +1,26 @@
+{
+  "agentId": "agent-win-primary",
+  "deviceName": "Windows 11 Desktop Agent",
+  "deviceType": "desktop_agent",
+  "os": "Windows 11",
+  "serverUrl": "http://localhost:3000",
+  "authToken": null,
+  "syncMode": "local_only",
+  "pollIntervalMs": 5000,
+  "authorizedFolders": [],
+  "excludedPatterns": [
+    "node_modules",
+    ".git",
+    "appdata",
+    "temp",
+    "tmp",
+    "$recycle.bin",
+    "system volume information",
+    "windows",
+    "program files"
+  ],
+  "maxFileSizeMB": 50,
+  "pauseOnLowBattery": true,
+  "autoStartOnBoot": true
+}
+

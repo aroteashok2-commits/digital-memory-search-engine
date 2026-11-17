@@ -1,0 +1,35 @@
+{
+  "name": "digital-memory-search-engine",
+  "version": "1.0.0",
+  "description": "Privacy-First AI-Powered Personal Digital Memory Search Engine",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/run-all-tests.js",
+    "test:all": "node test/run-all-tests.js",
+    "test:phase1": "node --test test/test-phase1-ingestion.js test/test-phase1-search.js",
+    "test:phase2": "node --test test/test-phase2-voice-watcher.js",
+    "test:phase3": "node --test test/test-phase3-android.js",
+    "test:phase4": "node --test test/test-phase4-p2p-crypto.js",
+    "test:phase5": "node --test test/test-phase5-rag-benchmark.js",
+    "test:api": "node --test test/test-api-v1.js"
+  },
+  "keywords": [
+    "digital-memory",
+    "search-engine",
+    "privacy-first",
+    "local-ai",
+    "hybrid-retrieval",
+    "rrf",
+    "ocr",
+    "rag"
+  ],
+  "author": "Antigravity Engineering",
+  "license": "MIT",
+  "dependencies": {
+    "pdf-parse": "^2.4.5"
+  }
+}

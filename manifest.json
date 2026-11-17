@@ -1,0 +1,21 @@
+{
+  "name": "Digital Memory Search Engine",
+  "short_name": "Digital Memory",
+  "description": "Privacy-First AI-Powered Personal Digital Memory Search Engine for Multi-Modal Information Retrieval.",
+  "start_url": "/mobile.html",
+  "id": "/mobile.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0B0B0D",
+  "theme_color": "#0B0B0D",
+  "icons": [
+    {
+      "src": "/assets/app-icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "utilities"]
+}

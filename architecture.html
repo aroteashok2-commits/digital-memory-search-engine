@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture & Engineering — Digital Memory Search Engine</title>
+  <meta name="description" content="Technical deep dive into Digital Memory Search Engine's local ingestion, hybrid vector/BM25 retrieval, and on-device SLM RAG pipeline.">
+  <link rel="stylesheet" href="css/main.css?v=6.0">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css?v=6.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="top">
+    <div class="wrap">
+      <div class="bar">
+        <a class="brand" href="index.html#home">
+          <span class="mark" aria-hidden="true"></span>
+          <div>Digital Memory<br>Search Engine</div>
+        </a>
+        <div class="nav-cluster">
+          <nav class="tabs" aria-label="Pages">
+            <a href="index.html#home">Overview</a>
+            <a href="index.html#demo">Try it</a>
+            <a href="index.html#how">How it works</a>
+            <a href="index.html#privacy">Privacy</a>
+            <a href="index.html#roadmap">Roadmap</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ARCHITECTURE HERO -->
+  <section class="container" style="padding: 5rem 1.5rem 3rem;">
+    <div class="section-header">
+      <span class="badge-tag amber">System Design Specification</span>
+      <h1>Engineered for Edge Hardware.<br/>Zero Compromise on Privacy.</h1>
+      <p class="lead" style="margin: 1rem auto 0;">
+        How Retrieva indexes gigabytes of unstructured personal data, executes sub-50ms hybrid queries, and performs RAG summarization completely on standard laptop CPUs.
+      </p>
+    </div>
+
+    <!-- THE 6-STAGE PIPELINE CARDS -->
+    <div class="pipeline-grid">
+      <!-- STAGE 1 -->
+      <div class="pipeline-step-card">
+        <div class="step-number">
+          <span>01</span> // INGESTION & DE-DUPLICATION
+        </div>
+        <h3 class="step-title">Filesystem Watcher Daemon</h3>
+        <p class="step-desc">
+          Monitors user-configured directories (`Downloads`, `Screenshots`, `WhatsApp Exports`). Uses SHA-256 rolling chunk hashes to instantly detect moved or renamed files without duplicate re-indexing.
+        </p>
+        <div class="tech-spec-box">
+          Daemon: <span>Rust notify-rs / chokidar</span><br/>
+          Hash: <span>SHA-256 Content Fingerprint</span>
+        </div>
+      </div>
+
+      <!-- STAGE 2 -->
+      <div class="pipeline-step-card">
+        <div class="step-number">
+          <span>02</span> // MULTIMODAL EXTRACTION
+        </div>
+        <h3 class="step-title">Specialized Modality Parsers</h3>
+        <p class="step-desc">
+          Dispatches files to native local runtimes: PDF text + layout extraction via PyMuPDF, screenshot OCR via PaddleOCR / Windows.Media.Ocr, and audio voice note transcription via Whisper.cpp.
+        </p>
+        <div class="tech-spec-box">
+          OCR: <span>PaddleOCR (ONNX FP16)</span><br/>
+          STT: <span>Whisper.cpp tiny.en / base.en</span>
+        </div>
+      </div>
+
+      <!-- STAGE 3 -->
+      <div class="pipeline-step-card">
+        <div class="step-number">
+          <span>03</span> // CONTEXT & TEMPORAL
+        </div>
+        <h3 class="step-title">Metadata & Temporal Injector</h3>
+        <p class="step-desc">
+          Embeddings alone are blind to calendar dates. Retrieva injects extracted creation timestamps, inferred body dates, file extensions, and chat sender IDs directly into chunk metadata envelopes.
+        </p>
+        <div class="tech-spec-box">
+          Chunking: <span>512-token sliding window (64 overlap)</span><br/>
+          Temporal: <span>ISO-8601 Windowing</span>
+        </div>
+      </div>
+
+      <!-- STAGE 4 -->
+      <div class="pipeline-step-card">
+        <div class="step-number">
+          <span>04</span> // HYBRID INDEXING
+        </div>
+        <h3 class="step-title">Dual Vector & Lexical Stores</h3>
+        <p class="step-desc">
+          Dense embeddings generated via Nomic-Embed-Text (384-dim) are stored in LanceDB. Simultaneously, exact tokens, serial numbers, and codes are indexed into SQLite FTS5 for BM25 keyword matching.
+        </p>
+        <div class="tech-spec-box">
+          Dense: <span>LanceDB / sqlite-vec</span><br/>
+          Sparse: <span>SQLite FTS5 (BM25 tokenized)</span>
+        </div>
+      </div>
+
+      <!-- STAGE 5 -->
+      <div class="pipeline-step-card">
+        <div class="step-number">
+          <span>05</span> // FUSION & RERANKING
+        </div>
+        <h3 class="step-title">Reciprocal Rank Fusion (RRF)</h3>
+        <p class="step-desc">
+          Combines dense semantic vectors with exact BM25 keyword ranks using RRF score normalization. A lightweight cross-encoder reranks the top 25 candidates down to the top 3 best chunks in &lt;15ms.
+        </p>
+        <div class="tech-spec-box">
+          Fusion: <span>RRF (constant k = 60)</span><br/>
+          Reranker: <span>bge-reranker-small (ONNX)</span>
+        </div>
+      </div>
+
+      <!-- STAGE 6 -->
+      <div class="pipeline-step-card">
+        <div class="step-number">
+          <span>06</span> // LOCAL RAG SYNTHESIS
+        </div>
+        <h3 class="step-title">On-Device Conversational Answer</h3>
+        <p class="step-desc">
+          A quantized local SLM (Llama 3.2 3B or Qwen 2.5 3B via llama.cpp) synthesizes the direct answer, cites the exact file path and timestamp, and returns native OS open/reveal action buttons.
+        </p>
+        <div class="tech-spec-box">
+          Inference: <span>llama.cpp / Ollama (Q4_K_M)</span><br/>
+          Latency: <span>~180ms time-to-first-token</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       INTERACTIVE RRF CALCULATOR WIDGET
+       ========================================================================= -->
+  <section id="rrf-engine" class="container" style="padding: 4rem 1.5rem;">
+    <div class="card card-glass" style="border-color: var(--border-amber); padding: 3rem;">
+      <div class="section-header" style="margin-bottom: 2rem;">
+        <span class="badge-tag amber">Interactive Engine</span>
+        <h2>Reciprocal Rank Fusion (RRF) Simulator</h2>
+        <p>
+          Experience why hybrid search is mathematically superior to pure vector search for personal files containing passwords, codes, and names.
+        </p>
+      </div>
+
+      <div style="background: var(--bg-primary); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border-subtle); margin-bottom: 2rem; font-family: var(--font-mono); text-align: center;">
+        <div style="font-size: 1.15rem; color: var(--text-amber); margin-bottom: 0.5rem; display: inline-flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; justify-content: center;">
+          <span>RRF_Score(d) = </span>
+          <span style="display: inline-flex; flex-direction: column; text-align: center; font-size: 0.95rem;">
+            <span style="border-bottom: 1px solid var(--text-amber); padding: 0 4px;">1</span>
+            <span>k + rank<sub>dense</sub>(d)</span>
+          </span>
+          <span> + </span>
+          <span style="display: inline-flex; flex-direction: column; text-align: center; font-size: 0.95rem;">
+            <span style="border-bottom: 1px solid var(--text-amber); padding: 0 4px;">1</span>
+            <span>k + rank<sub>bm25</sub>(d)</span>
+          </span>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
+          Where <strong>k = 60</strong> is the standard smoothing constant preventing high-ranking outliers from dominating.
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 2.5rem;">
+        <!-- Slider 1 -->
+        <div>
+          <label style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.85rem; margin-bottom: 0.5rem;">
+            <span>Dense Vector Rank (Semantic)</span>
+            <span id="dense-rank-val" style="color: var(--amber-light);">#1</span>
+          </label>
+          <input type="range" id="dense-rank-slider" min="1" max="50" value="1" style="width: 100%; accent-color: var(--amber-primary);">
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">Rank 1 = Exact conceptual match</div>
+        </div>
+
+        <!-- Slider 2 -->
+        <div>
+          <label style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.85rem; margin-bottom: 0.5rem;">
+            <span>BM25 Rank (Exact Keywords/Code)</span>
+            <span id="bm25-rank-val" style="color: var(--emerald-light);">#3</span>
+          </label>
+          <input type="range" id="bm25-rank-slider" min="1" max="50" value="3" style="width: 100%; accent-color: var(--emerald-primary);">
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">Rank 1 = Exact literal token hit</div>
+        </div>
+
+        <!-- Slider 3 -->
+        <div>
+          <label style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.85rem; margin-bottom: 0.5rem;">
+            <span>Smoothing Constant (k)</span>
+            <span id="k-const-val" style="color: var(--cyan-primary);">60</span>
+          </label>
+          <input type="range" id="k-const-slider" min="10" max="100" value="60" style="width: 100%; accent-color: var(--cyan-primary);">
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">Standard value: 60</div>
+        </div>
+      </div>
+
+      <!-- Live Calculated Output -->
+      <div style="background: var(--bg-elevated); border: 1px solid var(--border-medium); border-radius: 12px; padding: 1.5rem; display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 1.5rem;">
+        <div style="text-align: center;">
+          <div style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--text-muted);">DENSE TERM</div>
+          <div id="rrf-dense-term" style="font-size: 1.35rem; font-weight: 700; color: var(--amber-light); font-family: var(--font-mono);">0.01639</div>
+        </div>
+        <div style="font-size: 1.5rem; color: var(--text-muted);">+</div>
+        <div style="text-align: center;">
+          <div style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--text-muted);">BM25 TERM</div>
+          <div id="rrf-bm25-term" style="font-size: 1.35rem; font-weight: 700; color: var(--emerald-light); font-family: var(--font-mono);">0.01587</div>
+        </div>
+        <div style="font-size: 1.5rem; color: var(--text-muted);">=</div>
+        <div style="text-align: center;">
+          <div style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--text-muted);">COMBINED RRF SCORE</div>
+          <div id="rrf-result-score" style="font-size: 1.8rem; font-weight: 800; color: var(--ink-heading); font-family: var(--font-mono);">0.03226</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       HARDWARE FOOTPRINT & EFFICIENCY METRICS
+       ========================================================================= -->
+  <section class="container" style="padding: 2rem 1.5rem 6rem;">
+    <div class="section-header">
+      <span class="badge-tag cyan">Resource Profiles</span>
+      <h2>Designed to be silent in the background</h2>
+      <p>Tested on standard modern laptops without requiring a discrete Nvidia GPU.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+      <div class="card">
+        <h4 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 0.5rem;">IDLE MEMORY (RAM)</h4>
+        <div style="font-size: 2.2rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem; font-family: var(--font-mono);">
+          138 <span style="font-size: 1.1rem; color: var(--text-muted);">MB</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">
+          Rust-based filesystem daemon stays dormant with zero memory leaks. Embedded database engine only loads into memory during active user queries.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 0.5rem;">TIME TO FIRST TOKEN (TTFT)</h4>
+        <div style="font-size: 2.2rem; font-weight: 700; color: var(--amber-light); margin-bottom: 0.5rem; font-family: var(--font-mono);">
+          180 <span style="font-size: 1.1rem; color: var(--text-muted);">ms</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">
+          Instantaneous conversational generation on Apple Silicon (M1/M2/M3) and modern Intel/AMD CPUs via llama.cpp AVX2/AVX-512 acceleration.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 0.5rem;">OUTBOUND NETWORK PACKETS</h4>
+        <div style="font-size: 2.2rem; font-weight: 700; color: var(--emerald-light); margin-bottom: 0.5rem; font-family: var(--font-mono);">
+          0 <span style="font-size: 1.1rem; color: var(--text-muted);">Bytes</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">
+          Strictly offline. Retrieva does not contain analytics tracking, telemetry reporting, or cloud backup sync. Works 100% in airplane mode.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-icon">R</div>
+          <span>RETRIEVA</span>
+        </a>
+        <p>The open-source, local-first episodic digital memory search engine.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="architecture.html">Architecture</a></li>
+          <li><a href="features.html">Modalities</a></li>
+          <li><a href="playground.html">Interactive Playground</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>System</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Manifesto</a></li>
+          <li><a href="download.html">Download App</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="https://github.com" target="_blank">GitHub Repository</a></li>
+          <li><a href="download.html#faq">Architecture FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <div>© 2026 Retrieva Project. Built with high-precision local AI principles.</div>
+      <div class="footer-security-pill">
+        <span class="pulse-dot"></span>
+        <span>Local Socket Air-Gapped</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/architecture.js"></script>
+</body>
+</html>

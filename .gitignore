@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Local Databases & Backups
+data/*.db
+data/*.db-*
+data/*.bak*
+data/*.backup*
+test_*.db
+test_*.db-*
+
+# Logs & Runtime
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment & Temp Files
+.env
+.env.local
+.DS_Store
+Thumbs.db
+*.tmp
+cloudflared.exe
+

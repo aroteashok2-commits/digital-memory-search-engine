@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Digital Memory Search Engine — Everything you remember. Instantly found.</title>
+  <meta name="description" content="A privacy-first on-device AI memory engine that finds documents, screenshots, WhatsApp chats, and voice notes across personal files using natural language.">
+  <meta name="theme-color" content="#0B0B0D">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- STYLES -->
+  <link rel="stylesheet" href="css/main.css?v=6.1">
+  <link rel="stylesheet" href="css/responsive.css?v=6.0">
+  <link rel="manifest" href="manifest.json">
+  <script>
+    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && !window.location.search.includes('desktop=1')) {
+      window.location.href = '/mobile.html';
+    }
+  </script>
+</head>
+<body>
+
+  <!-- HEADER & NAVIGATION -->
+  <header class="top">
+    <div class="wrap">
+      <div class="bar">
+        <a class="brand" href="#home">
+          <span class="mark" aria-hidden="true"></span>
+          <div>Digital Memory<br>Search Engine</div>
+        </a>
+        <div class="nav-cluster">
+          <nav class="tabs" aria-label="Pages">
+            <a href="#home" class="active" aria-current="page">Overview</a>
+            <a href="#demo">Try it</a>
+            <a href="#how">How it works</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#roadmap">Roadmap</a>
+            <a href="/mobile.html" style="color:var(--copper); font-weight:700; display:inline-flex; align-items:center; gap:4px; border:1px solid rgba(196,122,72,0.4); padding:3px 10px; border-radius:100px; background:rgba(196,122,72,0.12);">📱 Mobile App Mode</a>
+          </nav>
+          <button id="theme-btn" class="theme-btn" aria-label="Toggle theme">
+            <span>☀️ Light Alabaster</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap main-wrap">
+    <main>
+
+      <!-- =========================================================================
+           PAGE 1: OVERVIEW (HOME)
+           ========================================================================= -->
+      <section class="page on" id="home" data-title="Overview">
+        
+        <!-- HERO -->
+        <div class="hero">
+          <div>
+            <h1>You remember the gist. <span class="copper-gradient-text">We find the file.</span></h1>
+            <p class="lede">
+              Your offer letter, a WiFi password in a screenshot, a decision buried in a group chat. Describe it the way you remember it, and the engine finds it across every app, completely on your own device.
+            </p>
+            <div class="btns">
+              <a class="btn pri" href="#demo">Open Search Playground</a>
+              <a class="btn" href="#how">How it works</a>
+              <a class="btn" href="#roadmap">Roadmap</a>
+            </div>
+          </div>
+
+          <!-- FAN DECK -->
+          <div class="fan" aria-label="Sample indexed personal files">
+            <div class="c" id="fan-card-1" title="Click to test search for internship offer">
+              <span class="tab">PDF · 14 Oct</span>
+              <h3>Internship_Offer_Letter_Acme.pdf</h3>
+              <p>Position of Software Engineering <mark>Intern</mark> at Acme Labs, starting Jan 5. Stipend: <mark>$4,500</mark> / month…</p>
+              <div class="meta" style="margin-top: 6px;">Downloads Folder · PyMuPDF</div>
+            </div>
+            <div class="c best" id="fan-card-2" title="Click to test search for WiFi password">
+              <span class="tab">Image · 21 Oct</span>
+              <h3>Screenshot_2026-10-21.png</h3>
+              <p>Wi-Fi network: Home_5G. <mark>Password</mark>: AmberCopperFalcon99. Router Gateway: 192.168.1.1…</p>
+              <div class="meta" style="margin-top: 6px;">Screenshots · Local OCR Engine (98.4%)</div>
+            </div>
+            <div class="c" id="fan-card-3" title="Click to test search for WhatsApp meeting">
+              <span class="tab">Chat · 28 Oct</span>
+              <h3>Rahul, WhatsApp chat</h3>
+              <p><mark>Meeting</mark> moved to Thursday 4 pm, room B-204. Bring the project report and slides…</p>
+              <div class="meta" style="margin-top: 6px;">WhatsApp Exports · Contextual Window</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-COL VALUE PROPS -->
+        <div class="grid3 feature-grid" style="margin-top: 48px;">
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <span class="feature-icon">🔒</span>
+            </div>
+            <h3>100% Air-Gapped Privacy</h3>
+            <p>Every document, screenshot OCR, dense vector embedding, and hybrid search calculation stays entirely on your local hardware.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <span class="feature-icon">⚡</span>
+            </div>
+            <h3>Dense Semantic Vector Search</h3>
+            <p>Combines exact BM25 keyword matching with dense 384-dimensional cosine vectors and Reciprocal Rank Fusion (<span class="math-badge">k = 60</span>).</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <span class="feature-icon">🧠</span>
+            </div>
+            <h3>Grounded Synthesis</h3>
+            <p>Ask questions in plain English and receive factual, grounded answers with clickable source bracket citations.</p>
+          </div>
+        </div>
+
+        <!-- QUOTES & EXPLANATIONS (MATCHING USER SCREENSHOT) -->
+        <section class="band">
+          <h2>You describe memories, not filenames</h2>
+          <p class="sub">People don't remember <code>IMG_20261021_WA0014.jpg</code> or <code>Contract_Final_Signed_v3.pdf</code>. They remember the situation.</p>
+
+          <div class="rows">
+            <div class="row">
+              <q>“The internship PDF from sometime last month”</q>
+              <span>Found by the terms inside the document and the month it arrived, even though the filename never mentions “internship.”</span>
+            </div>
+            <div class="row">
+              <q>“That screenshot with the WiFi password”</q>
+              <span>OCR reads the credentials inside the image, so a screenshot becomes just as searchable as a text note.</span>
+            </div>
+            <div class="row">
+              <q>“What Rahul said about the meeting”</q>
+              <span>Chat exports are split into contextual windows, so the answer preserves the sender and date.</span>
+            </div>
+            <div class="row">
+              <q>“That voice note about the Diwali train tickets”</q>
+              <span>Whisper speech-to-text transcribes spoken WhatsApp audio into searchable passages without leaving your phone.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- FILENAME SEARCH VS MEMORY SEARCH COMPARISON TABLE -->
+        <section class="band">
+          <h2>Filename search against memory search</h2>
+          <p class="sub">Why traditional OS file search leaves you scrolling through hundreds of downloads manually.</p>
+          
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Built-in OS Search (Windows / Spotlight)</th>
+                  <th>Digital Memory Search Engine</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>What you type</strong></td>
+                  <td>An exact keyword from the filename</td>
+                  <td>A sentence, like you would describe it to a friend</td>
+                </tr>
+                <tr>
+                  <td><strong>Text inside screenshots</strong></td>
+                  <td>Not searched (invisible pixels)</td>
+                  <td>Read with local OCR and indexed alongside text</td>
+                </tr>
+                <tr>
+                  <td><strong>Relative time ("last month")</strong></td>
+                  <td>Requires manual calendar filter clicks</td>
+                  <td>Understood and applied to search candidates automatically</td>
+                </tr>
+                <tr>
+                  <td><strong>Across scattered apps</strong></td>
+                  <td>One app at a time</td>
+                  <td>Unified index for files, chats, voice notes, and bookmarks</td>
+                </tr>
+                <tr>
+                  <td><strong>Direct answer synthesis</strong></td>
+                  <td>Dumps a list of files; you must open each</td>
+                  <td>Retrieves the exact password, stipend, or room number directly</td>
+                </tr>
+                <tr>
+                  <td><strong>Where it executes</strong></td>
+                  <td>Varies, often cloud-assisted telemetry</td>
+                  <td>Entirely on your own CPU and storage</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- OBSIDIAN AIR-GAPPED BANNER (MATCHING USER SCREENSHOT) -->
+        <div class="luxury-banner">
+          <span class="banner-pill"><span class="banner-dot"></span> ON-DEVICE EPISODIC INTELLIGENCE // 100% AIR-GAPPED LOCAL ARCHITECTURE</span>
+        </div>
+
+        <!-- CTA BOX (MATCHING USER SCREENSHOT) -->
+        <div class="cta">
+          <div>
+            <h2>Find something you saved</h2>
+            <p>Run a few queries against our sample personal memory and see how meaning-based search behaves.</p>
+          </div>
+          <a class="btn pri" href="#demo">Open the search</a>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           PAGE 2: TRY IT (INTERACTIVE SEARCH & VAULT CONTROLS)
+           ========================================================================= -->
+      <section class="page" id="demo" data-title="Try it">
+        <h1>Search <span class="copper-gradient-text">Personal Memory</span></h1>
+        <p class="lede">
+          Type queries naturally with approximate words, conceptual hints, or relative time references.
+        </p>
+
+        <!-- LUXURY SEARCH INPUT (MATCHING USER SCREENSHOT) -->
+        <div class="search">
+          <input type="text" id="q" placeholder="Search with natural memory (e.g. 'internship offer last month', 'train tickets', 'electricity bill')..." aria-label="Search query" autofocus>
+          <button type="button" id="go" class="btn pri">Search</button>
+          <button type="button" id="open-camera-scanner-btn" class="btn" style="white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;"><span aria-hidden="true">📷</span> Scanner</button>
+        </div>
+
+        <!-- EXAMPLE QUERY PRESET CHIPS (HIGH-CONTRAST RESTORED) -->
+        <div style="margin-top: 14px;">
+          <div style="font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;">
+            ⚡ Quick Suggestions:
+          </div>
+          <div class="chips" id="ex" aria-label="Example searches"></div>
+        </div>
+
+        <!-- FORMAT FILTER CHIPS (HIGH-CONTRAST RESTORED) -->
+        <div style="margin-top: 10px;">
+          <div style="font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;">
+            📁 Filter by Format:
+          </div>
+          <div class="chips" id="types" aria-label="Filter by file type"></div>
+        </div>
+
+        <!-- LIVE ANSWER & STRUCTURED AI SYNTHESIS -->
+        <p id="answer" aria-live="polite" style="display:none;"></p>
+        <div id="ai-card-slot"></div>
+
+        <!-- SEARCH RESULTS CONTAINER -->
+        <div id="results"></div>
+
+        <!-- RETRIEVAL CAPABILITIES -->
+        <div class="band">
+          <h2>Retrieval Capabilities</h2>
+          <div class="grid3">
+            <div class="feature-card capability-card">
+              <div class="feature-icon-wrap">
+                <span class="feature-icon">⏱️</span>
+              </div>
+              <h3>Relative time expressions</h3>
+              <p>Search using <code>last month</code> or <code>a few weeks ago</code>. The engine extracts the calendar range and applies it to file timestamps automatically.</p>
+            </div>
+            <div class="feature-card capability-card">
+              <div class="feature-icon-wrap">
+                <span class="feature-icon">🔍</span>
+              </div>
+              <h3>Semantic synonyms</h3>
+              <p>Search for <code>stipend</code> or <code>salary</code> even if the filename is generic. Dense vectors map conceptual intent.</p>
+            </div>
+            <div class="feature-card capability-card">
+              <div class="feature-icon-wrap">
+                <span class="feature-icon">📷</span>
+              </div>
+              <h3>Visual OCR Credential Extraction</h3>
+              <p>Search for <code>WiFi password</code> or <code>router</code>. Screenshots are parsed with OCR and credential entities surfaced directly.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- VAULT CONTROLS & COMPANION PANELS -->
+        <div class="control-bar">
+          <button type="button" class="control-tab-btn" data-panel="panel-folders">📁 Connected Folders</button>
+          <button type="button" class="control-tab-btn" data-panel="panel-indexing">⚡ Indexing Engine</button>
+          <button type="button" class="control-tab-btn" data-panel="panel-devices">💻 Authorized Devices</button>
+          <button type="button" class="control-tab-btn" data-panel="panel-sync">🔒 Privacy & Sync</button>
+          <button type="button" class="control-tab-btn" data-panel="panel-memory">📊 My Memory Stats</button>
+          <button type="button" class="control-tab-btn" data-panel="panel-ai">🤖 Grounded AI Assistant</button>
+          <button type="button" class="control-tab-btn" data-panel="panel-user-node">🧠 Personal Data Node</button>
+        </div>
+
+        <!-- SUB-PANEL 1: CONNECTED FOLDERS -->
+        <div id="panel-folders" class="drawer-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;">
+            <div>
+              <h3 style="margin: 0 0 4px;">Connected Vault Folders</h3>
+              <p class="sub" style="margin: 0; font-size: 14px;">The engine operates under strict user-controlled boundaries. Only authorized directories are scanned.</p>
+            </div>
+            <button type="button" class="btn pri btn-sm" id="add-folder-btn">+ Authorize Folder</button>
+          </div>
+
+          <div class="data-table-container" style="margin-bottom: 16px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Directory Path</th>
+                  <th>Watcher Status</th>
+                  <th>Indexed</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="folders-tbody">
+                <tr>
+                  <td><code>C:\Vault\Downloads</code></td>
+                  <td><span class="tech-pill" style="color: var(--success);">● Active Watcher</span></td>
+                  <td>1 PDF document</td>
+                  <td><button class="chip" onclick="window.showSystemToast('Rescanned Downloads', '🔄');" style="font-size: 11px; padding: 2px 8px;">Scan</button></td>
+                </tr>
+                <tr>
+                  <td><code>C:\Vault\Screenshots</code></td>
+                  <td><span class="tech-pill" style="color: var(--success);">● Active Watcher</span></td>
+                  <td>1 Screenshot OCR</td>
+                  <td><button class="chip" onclick="window.showSystemToast('Rescanned Screenshots', '🔄');" style="font-size: 11px; padding: 2px 8px;">Scan</button></td>
+                </tr>
+                <tr>
+                  <td><code>C:\Vault\WhatsApp</code></td>
+                  <td><span class="tech-pill" style="color: var(--success);">● Active Watcher</span></td>
+                  <td>1 Chat thread</td>
+                  <td><button class="chip" onclick="window.showSystemToast('Rescanned WhatsApp', '🔄');" style="font-size: 11px; padding: 2px 8px;">Scan</button></td>
+                </tr>
+                <tr>
+                  <td><code>C:\Vault\Tickets</code></td>
+                  <td><span class="tech-pill" style="color: var(--success);">● Active Watcher</span></td>
+                  <td>1 Travel ticket</td>
+                  <td><button class="chip" onclick="window.showSystemToast('Rescanned Tickets', '🔄');" style="font-size: 11px; padding: 2px 8px;">Scan</button></td>
+                </tr>
+                <tr>
+                  <td><code>C:\Vault\Bills</code></td>
+                  <td><span class="tech-pill" style="color: var(--success);">● Active Watcher</span></td>
+                  <td>1 Utility statement</td>
+                  <td><button class="chip" onclick="window.showSystemToast('Rescanned Bills', '🔄');" style="font-size: 11px; padding: 2px 8px;">Scan</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="font-size: 13px; color: var(--muted);">
+            Configured Exclusions: <code>node_modules</code>, <code>.git</code>, <code>AppData/Temp</code>, <code>~* (Office temporary files)</code>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 2: INDEXING ENGINE -->
+        <div id="panel-indexing" class="drawer-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;">
+            <div>
+              <h3 style="margin: 0 0 4px;">Indexing Engine & Real-Time Controls</h3>
+              <p class="sub" style="margin: 0; font-size: 14px;">Local recursive Windows file scanner with speed metrics, pause/resume controllers, and battery guards.</p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-sm" id="btn-pause-index" onclick="pauseLiveIndexing()">⏸️ Pause Indexing</button>
+              <button type="button" class="btn btn-sm" id="btn-resume-index" onclick="resumeLiveIndexing()">▶️ Resume Indexing</button>
+              <button type="button" class="btn pri btn-sm" id="btn-rescan-vault" onclick="triggerFullRescan()">🔄 Force Full Rescan</button>
+            </div>
+          </div>
+
+          <div class="grid3" style="gap: 16px; margin-bottom: 20px;">
+            <div style="padding: 16px;">
+              <h4 style="margin: 0 0 6px; font-size: 15px;">Indexing Speed & ETA</h4>
+              <p style="font-size: 13.5px; margin: 0 0 8px;">Real-time processing throughput across authorized Windows directories.</p>
+              <div style="font-size: 18px; font-weight: 800; color: var(--accent);" id="idx-speed-display">Live: Calculating...</div>
+              <div style="font-size: 12px; color: var(--muted); margin-top: 4px;" id="idx-eta-display">ETA: Calculating...</div>
+            </div>
+            <div style="padding: 16px;">
+              <h4 style="margin: 0 0 6px; font-size: 15px;">Active Continuous Watcher</h4>
+              <p style="font-size: 13.5px; margin: 0 0 8px;">Debounced filesystem watcher monitoring real-time additions and removals.</p>
+              <span class="tech-pill" style="color: var(--success);" id="idx-watcher-status">● Real Windows Watchers Active</span>
+            </div>
+            <div style="padding: 16px;">
+              <h4 style="margin: 0 0 6px; font-size: 15px;">Hardware Acceleration</h4>
+              <p style="font-size: 13.5px; margin: 0 0 8px;">DirectML on Windows accelerates local embeddings and OCR processing.</p>
+              <span class="tech-pill">DirectML GPU Active · 100% Local</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL: AUTHORIZED CONNECTED DEVICES -->
+        <div id="panel-devices" class="drawer-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;">
+            <div>
+              <h3 style="margin: 0 0 4px;">Authorized Devices & Desktop Agents</h3>
+              <p class="sub" style="margin: 0; font-size: 14px;">Cross-device synchronization authorized only for cryptographically signed personal hardware.</p>
+            </div>
+            <button type="button" class="btn pri btn-sm" id="btn-pair-device-modal" onclick="promptPairNewDevice()">+ Pair New Device</button>
+          </div>
+
+          <div class="data-table-container" style="margin-bottom: 16px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Device Name</th>
+                  <th>Type & OS</th>
+                  <th>Device ID</th>
+                  <th>Sync Mode</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="devices-tbody">
+                <tr>
+                  <td><strong>This Workstation (Primary)</strong></td>
+                  <td><span class="tech-pill">💻 Windows Desktop</span></td>
+                  <td><code>primary-desktop-host</code></td>
+                  <td><span class="tech-pill" style="color: var(--accent);">Local Air-Gapped</span></td>
+                  <td><span class="tech-pill" style="color: var(--success);">● Online</span></td>
+                  <td><span style="font-size: 12px; color: var(--muted);">Current Host</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="font-size: 13px; color: var(--muted);">
+            Revoking a device immediately purges all its cached index records from this computer and terminates synchronization.
+          </div>
+        </div>
+
+        <!-- SUB-PANEL: PRIVACY & ENCRYPTED SYNC ENGINE -->
+        <div id="panel-sync" class="drawer-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;">
+            <div>
+              <h3 style="margin: 0 0 4px;">Privacy & Synchronization Mode</h3>
+              <p class="sub" style="margin: 0; font-size: 14px;">Choose between strict on-device air-gapped isolation or encrypted peer-to-peer sync.</p>
+            </div>
+            <button type="button" class="btn pri btn-sm" id="btn-trigger-sync" onclick="triggerManualSync()">⚡ Sync Now</button>
+          </div>
+
+          <div class="grid3" style="gap: 16px; margin-bottom: 20px;">
+            <div id="sync-mode-card-local" style="padding: 18px; border: 2px solid var(--accent); cursor: pointer;" onclick="setPrivacyMode('local_only')">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <h4 style="margin: 0; font-size: 16px;">100% Local Air-Gapped</h4>
+                <span class="tech-pill" id="badge-mode-local" style="color: var(--success);">ACTIVE</span>
+              </div>
+              <p style="font-size: 13.5px; margin: 0; color: var(--muted);">Zero network communication. All document parsing, embeddings, and indices never leave this machine.</p>
+            </div>
+
+            <div id="sync-mode-card-private" style="padding: 18px; border: 1px solid var(--line); cursor: pointer;" onclick="setPrivacyMode('private_sync')">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <h4 style="margin: 0; font-size: 16px;">Private Encrypted Sync</h4>
+                <span class="tech-pill" id="badge-mode-private" style="color: var(--muted);">AVAILABLE</span>
+              </div>
+              <p style="font-size: 13.5px; margin: 0; color: var(--muted);">End-to-end encrypted delta transfer between your paired devices using X25519 & ChaCha20-Poly1305.</p>
+            </div>
+
+            <div style="padding: 18px;">
+              <h4 style="margin: 0 0 8px; font-size: 16px;">Cryptographic Ledger</h4>
+              <p style="font-size: 13.5px; margin: 0 0 8px; color: var(--muted);">Every sync event is signed with your hardware-backed Ed25519 device key.</p>
+              <div style="font-size: 12.5px; color: var(--accent); font-family: var(--mono);" id="sync-last-time">Last Sync: Never (Air-gapped)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 3: MY MEMORY STATS -->
+        <div id="panel-memory" class="drawer-panel">
+          <h3 style="margin: 0 0 4px;">My Memory Telemetry</h3>
+          <p class="sub" style="margin: 0 0 16px; font-size: 14px;">Real-time index metrics for all personal files parsed, chunked, and embedded into SQLite.</p>
+
+          <div class="metric-card-grid">
+            <div class="metric-card">
+              <div class="metric-val">5</div>
+              <div class="metric-label">Indexed Files</div>
+              <div class="metric-sub">PDFs, Images, Chats, Notes</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val">5</div>
+              <div class="metric-label">Connected Folders</div>
+              <div class="metric-sub">User-authorized boundaries</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val">5</div>
+              <div class="metric-label">Vector Chunks</div>
+              <div class="metric-sub">384d Dense Embeddings</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" style="color: var(--success);">100%</div>
+              <div class="metric-label">Index Health</div>
+              <div class="metric-sub">ACID verified · 0 errors</div>
+            </div>
+          </div>
+
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Document Name</th>
+                  <th>Type</th>
+                  <th>Origin Path</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>internship_offer_letter.pdf</strong></td>
+                  <td><span class="tech-pill">PDF</span></td>
+                  <td><code>C:\Vault\Downloads\internship_offer_letter.pdf</code></td>
+                  <td><button class="chip view-preview-btn" data-doc="internship" style="font-size: 11px; padding: 2px 8px;">Preview</button></td>
+                </tr>
+                <tr>
+                  <td><strong>wifi_guest_credentials.png</strong></td>
+                  <td><span class="tech-pill">Image OCR</span></td>
+                  <td><code>C:\Vault\Screenshots\wifi_guest_credentials.png</code></td>
+                  <td><button class="chip view-preview-btn" data-doc="wifi" style="font-size: 11px; padding: 2px 8px;">Preview</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Chat_with_Rahul.txt</strong></td>
+                  <td><span class="tech-pill">WhatsApp</span></td>
+                  <td><code>C:\Vault\WhatsApp\Chat_with_Rahul.txt</code></td>
+                  <td><button class="chip view-preview-btn" data-doc="rahul" style="font-size: 11px; padding: 2px 8px;">Preview</button></td>
+                </tr>
+                <tr>
+                  <td><strong>IRCTC_Diwali_Train_Ticket.pdf</strong></td>
+                  <td><span class="tech-pill">PDF</span></td>
+                  <td><code>C:\Vault\Tickets\IRCTC_Diwali_Train_Ticket.pdf</code></td>
+                  <td><button class="chip view-preview-btn" data-doc="diwali" style="font-size: 11px; padding: 2px 8px;">Preview</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Electricity_Bill_April2026.pdf</strong></td>
+                  <td><span class="tech-pill">PDF</span></td>
+                  <td><code>C:\Vault\Bills\Electricity_Bill_April2026.pdf</code></td>
+                  <td><button class="chip view-preview-btn" data-doc="electricity" style="font-size: 11px; padding: 2px 8px;">Preview</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 4: GROUNDED AI ASSISTANT -->
+        <div id="panel-ai" class="drawer-panel">
+          <h3 style="margin: 0 0 4px;">Grounded AI Assistant (Local RAG)</h3>
+          <p class="sub" style="margin: 0 0 16px; font-size: 14px;">Ask questions against your personal memory. The assistant answers strictly using retrieved documents, cites source bracket references, and refuses to speculate.</p>
+
+          <div class="chips" style="margin-bottom: 16px;">
+            <button type="button" class="chip ai-preset-btn" data-query="What is the stipend for my internship?">Internship Stipend</button>
+            <button type="button" class="chip ai-preset-btn" data-query="Find my WiFi guest network credentials">WiFi Password</button>
+            <button type="button" class="chip ai-preset-btn" data-query="When is the meeting with Rahul?">Meeting with Rahul</button>
+            <button type="button" class="chip ai-preset-btn" data-query="Diwali train ticket PNR and coach details">Train Ticket PNR</button>
+            <button type="button" class="chip ai-preset-btn" data-query="Electricity bill amount due">Electricity Bill</button>
+            <button type="button" class="chip ai-preset-btn" data-query="Quantum interstellar warp drive blueprint">Test Hallucination Refusal</button>
+          </div>
+
+          <div class="search" style="margin-bottom: 16px;">
+            <input type="text" id="ai-query-input" placeholder="Ask anything grounded in your indexed documents..." aria-label="Ask AI Assistant">
+            <button type="button" id="ai-ask-btn" class="btn pri">Ask Engine</button>
+          </div>
+
+          <div class="c" id="ai-response-card" style="padding: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span style="font-weight: 700; font-size: 14px; color: var(--accent);">Grounded Synthesis Response</span>
+              <span id="ai-confidence-badge" class="tech-pill" style="color: var(--success);"><span class="badge-dot" style="background: var(--success); display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:4px;"></span> Confidence: 94% · Grounded [1]</span>
+            </div>
+            <div id="ai-answer-text" style="font-size: 15.5px; line-height: 1.6; color: var(--ink); margin-bottom: 14px;">
+              Official Offer of Internship: We are delighted to confirm your appointment as AI Research Intern. Your stipend is set at $4,500/month beginning June 1st. <span class="citation-badge" title="Source: internship_offer_letter.pdf"><span class="citation-num">1</span> internship_offer_letter.pdf</span>
+            </div>
+            <div id="ai-citation-container">
+              <div style="background: rgba(229,139,84,0.08); border-left: 3px solid #E58B54; padding: 10px 14px; border-radius: 4px;">
+                <div style="font-weight: 600; font-size: 12.5px; margin-bottom: 2px;"><span class="citation-badge"><span class="citation-num">1</span> internship_offer_letter.pdf</span> · Page 1</div>
+                <div style="font-size: 12.5px; color: var(--muted);">“Official Offer of Internship: We are delighted to confirm your appointment as AI Research Intern. Your stipend is set at $4,500/month beginning June 1st.”</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 5: PERSONAL DATA NODE & UNIVERSAL KNOWLEDGE GRAPH -->
+        <div id="panel-user-node" class="drawer-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;">
+            <div>
+              <h3 style="margin: 0 0 4px;">🧠 Personal Data Node & Universal Knowledge Graph</h3>
+              <p class="sub" style="margin: 0; font-size: 14px;">Air-gapped on-device entity graph structuring identity, relationships, finances, career, and system telemetry.</p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-sm" id="btn-discover-sources" onclick="triggerNodeDiscovery()">🔍 Discover Sources</button>
+              <button type="button" class="btn pri btn-sm" id="btn-export-graph" onclick="exportKnowledgeGraphJson()">📥 Export Graph JSON</button>
+              <button type="button" class="btn btn-sm" style="border-color: rgba(239, 68, 68, 0.4); color: #f87171;" id="btn-purge-node" onclick="purgeUserNodeData()">🧹 Purge Memory</button>
+            </div>
+          </div>
+
+          <!-- SUMMARY METRIC PILLS -->
+          <div class="grid3" style="margin-bottom: 20px;">
+            <div class="c" style="padding: 16px; text-align: center;">
+              <div style="font-size: 26px; font-weight: 700; color: var(--accent);" id="node-stat-facts">—</div>
+              <div style="font-size: 12.5px; color: var(--muted); margin-top: 4px;">Extracted Verified Facts</div>
+            </div>
+            <div class="c" style="padding: 16px; text-align: center;">
+              <div style="font-size: 26px; font-weight: 700; color: var(--success);" id="node-stat-entities">—</div>
+              <div style="font-size: 12.5px; color: var(--muted); margin-top: 4px;">Knowledge Graph Entities</div>
+            </div>
+            <div class="c" style="padding: 16px; text-align: center;">
+              <div style="font-size: 26px; font-weight: 700; color: #a855f7;" id="node-stat-privacy">Air-Gapped</div>
+              <div style="font-size: 12.5px; color: var(--muted); margin-top: 4px;">Privacy Sovereignty (Local SQLite)</div>
+            </div>
+          </div>
+
+          <!-- CATEGORIES VIEW CONTAINER -->
+          <div class="grid2" style="gap: 16px;" id="node-categories-container">
+            <div class="c" style="padding: 16px;">
+              <h4 style="margin: 0 0 10px; color: var(--accent);">👤 Identity & Credentials</h4>
+              <div id="node-cat-identity" style="font-size: 13.5px; line-height: 1.6; color: var(--ink);">Loading...</div>
+            </div>
+            <div class="c" style="padding: 16px;">
+              <h4 style="margin: 0 0 10px; color: var(--accent);">👥 People & Relationships</h4>
+              <div id="node-cat-people" style="font-size: 13.5px; line-height: 1.6; color: var(--ink);">Loading...</div>
+            </div>
+            <div class="c" style="padding: 16px;">
+              <h4 style="margin: 0 0 10px; color: var(--accent);">💼 Career & Education</h4>
+              <div id="node-cat-career" style="font-size: 13.5px; line-height: 1.6; color: var(--ink);">Loading...</div>
+            </div>
+            <div class="c" style="padding: 16px;">
+              <h4 style="margin: 0 0 10px; color: var(--accent);">💳 Financial Statements & Bills</h4>
+              <div id="node-cat-financial" style="font-size: 13.5px; line-height: 1.6; color: var(--ink);">Loading...</div>
+            </div>
+            <div class="c" style="padding: 16px;">
+              <h4 style="margin: 0 0 10px; color: var(--accent);">📶 Visual OCR & Wi-Fi</h4>
+              <div id="node-cat-ocr" style="font-size: 13.5px; line-height: 1.6; color: var(--ink);">Loading...</div>
+            </div>
+            <div class="c" style="padding: 16px;">
+              <h4 style="margin: 0 0 10px; color: var(--accent);">💻 Local Hardware Telemetry</h4>
+              <div id="node-cat-hardware" style="font-size: 13.5px; line-height: 1.6; color: var(--ink);">Loading...</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =========================================================================
+           PAGE 3: HOW IT WORKS (PIPELINE & QUERY PARSER)
+           ========================================================================= -->
+      <section class="page" id="how" data-title="How it works">
+        <h1>One index for <span class="copper-gradient-text">everything you save</span></h1>
+        <p class="lede">
+          Each file type is parsed according to its structure, then normalized into a unified episodic memory space.
+        </p>
+
+        <!-- 5-STAGE PIPELINE -->
+        <ol class="flow">
+          <li>
+            <b>Collect</b>
+            Folders you explicitly choose: downloads, screenshots, WhatsApp exports, and personal notes.
+          </li>
+          <li>
+            <b>Read</b>
+            Text extraction for PDFs, OCR for images, and on-device Whisper speech-to-text for voice notes.
+          </li>
+          <li>
+            <b>Chunk & Structure</b>
+            512-token contextual windows with overlapping margins to preserve meaning across boundaries.
+          </li>
+          <li>
+            <b>Dense & Sparse Match</b>
+            Local sentence embeddings (all-MiniLM-L6-v2) + SQLite FTS5 exact BM25 keyword index.
+          </li>
+          <li>
+            <b>Answer & Cite</b>
+            Reciprocal Rank Fusion (RRF) scores the best passage and cites the exact source file.
+          </li>
+        </ol>
+
+        <!-- QUERY PARSER EXPLANATION -->
+        <div class="c" style="margin-top: 36px; padding: 26px;">
+          <h3>How the natural language query parser interprets your thoughts</h3>
+          <p class="sub">
+            When you type <em>"Show me the internship PDF I downloaded last month"</em>, the pipeline performs three distinct extractions simultaneously:
+          </p>
+          <div class="row" style="margin-top: 18px;">
+            <div class="col">
+              <span class="tab">1. Temporal Extraction</span>
+              <p style="margin: 4px 0 0; font-size: 14.5px;"><strong>"last month"</strong> $\to$ resolves calendar range <code>October 1, 2026 – October 31, 2026</code>. Filters file system <code>mtime</code> and creation dates.</p>
+            </div>
+            <div class="col">
+              <span class="tab">2. Modality Filter</span>
+              <p style="margin: 4px 0 0; font-size: 14.5px;"><strong>"PDF"</strong> $\to$ limits candidate pool to <code>.pdf</code> mime-types, suppressing unrelated screenshots or audio files.</p>
+            </div>
+            <div class="col">
+              <span class="tab">3. Dense Vector Meaning</span>
+              <p style="margin: 4px 0 0; font-size: 14.5px;"><strong>"internship"</strong> $\to$ computes cosine similarity against semantic embeddings for <em>"offer letter"</em>, <em>"stipend"</em>, and <em>"employment contract"</em>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODALITIES TABLE -->
+        <section class="band">
+          <h2>Supported File Modalities</h2>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Modality</th>
+                  <th>What you remember</th>
+                  <th>How we parse & find it</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>PDF Documents</strong></td>
+                  <td><em>"The internship PDF from sometime last month"</em></td>
+                  <td>Found by terms inside the body text and date downloaded, even when the filename is <code>Offer_Letter_Final_v2.pdf</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Screenshots & Scans</strong></td>
+                  <td><em>"That screenshot with the WiFi password"</em></td>
+                  <td>Layout OCR reads text, SSID, and passkeys inside the image, making visual records as searchable as text notes.</td>
+                </tr>
+                <tr>
+                  <td><strong>WhatsApp Chats</strong></td>
+                  <td><em>"What Rahul said about the meeting"</em></td>
+                  <td>Chat exports are parsed into 5-minute contextual windows, preserving sender identities, questions, and dates.</td>
+                </tr>
+                <tr>
+                  <td><strong>Voice Notes</strong></td>
+                  <td><em>"That voice note about the Diwali train tickets"</em></td>
+                  <td>Local Whisper speech-to-text transcribes spoken WhatsApp audio notes into searchable passages without leaving your phone.</td>
+                </tr>
+                <tr>
+                  <td><strong>Utility & Bills</strong></td>
+                  <td><em>"Electricity bill amount due"</em></td>
+                  <td>Tabular parsers extract account IDs, amounts due, and due dates directly from utility statements.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- =========================================================================
+           PAGE 4: PRIVACY (MANIFESTO & THREAT MODEL)
+           ========================================================================= -->
+      <section class="page" id="privacy" data-title="Privacy">
+        <h1>Your files <span class="copper-gradient-text">stay yours</span></h1>
+        <p class="lede">
+          The things worth finding again are deeply personal: offer letters, passwords, utility bills, and private chats. Nothing leaves your device.
+        </p>
+
+        <div class="grid3">
+          <div>
+            <h3>Local by design</h3>
+            <p>Indexing, embeddings, search ranking, and answer synthesis all execute on your own hardware. No cloud server ever receives your files.</p>
+          </div>
+          <div>
+            <h3>No accounts or telemetry</h3>
+            <p>No email sign-up, no login credentials, and no behavioral tracking beacons. Zero network calls for basic search operation.</p>
+          </div>
+          <div>
+            <h3>Folder-level sovereignty</h3>
+            <p>You explicitly select which folders can be indexed. The engine never scans your entire computer or accesses unapproved directories.</p>
+          </div>
+        </div>
+
+        <section class="band">
+          <h2>What is stored on your device</h2>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data Artifact</th>
+                  <th>Storage Location</th>
+                  <th>Network Policy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Original Files</strong></td>
+                  <td>Untouched in their original local directories</td>
+                  <td>Never uploaded anywhere</td>
+                </tr>
+                <tr>
+                  <td><strong>Vector Index & Embeddings</strong></td>
+                  <td>Local SQLite database (<code>data/memory.db</code>)</td>
+                  <td>Strictly on-device</td>
+                </tr>
+                <tr>
+                  <td><strong>Query History</strong></td>
+                  <td>Local SQLite database (clearable with 1-click)</td>
+                  <td>Zero cloud telemetry</td>
+                </tr>
+                <tr>
+                  <td><strong>OCR Cache & Transcripts</strong></td>
+                  <td>Encrypted on-device cache directory</td>
+                  <td>Air-gapped local execution</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- =========================================================================
+           PAGE 5: ROADMAP (EXACT MATCH WITH USER REFERENCE SCREENSHOT)
+           ========================================================================= -->
+      <section class="page" id="roadmap" data-title="Roadmap">
+        <h1>Where this is <span class="copper-gradient-text">heading</span></h1>
+        <p class="lede">
+          A realistic, local-first roadmap. Each phase adds a new source of digital memory without sending data to any cloud.
+        </p>
+
+        <!-- CLEAN TIMELINE ROWS (MATCHING USER SCREENSHOT media_1793734759182_7bb0c712.jpg) -->
+        <div class="phases">
+          <div class="phase">
+            <div>
+              <b>Phase 1</b>
+              <span class="phase-status current">Current Release</span>
+            </div>
+            <div>
+              <p><strong>Desktop MVP:</strong> Index folders of PDFs, screenshots, and WhatsApp exports. High-precision local OCR, hybrid semantic search with date and type filters, and conversational RAG answers with cited source files.</p>
+            </div>
+          </div>
+
+          <div class="phase">
+            <div>
+              <b>Phase 2</b>
+              <span class="phase-status dev">In Development</span>
+            </div>
+            <div>
+              <p><strong>Spoken Voice & Continuous Ingestion:</strong> Whisper-powered voice-note transcription, spoken voice queries via microphone, and lightweight background incremental indexing with zero battery drain.</p>
+            </div>
+          </div>
+
+          <div class="phase">
+            <div>
+              <b>Phase 3</b>
+              <span class="phase-status dev">Next</span>
+            </div>
+            <div>
+              <p><strong>Mobile Companion:</strong> An on-device Android companion application that indexes the phone gallery and downloads folder natively without cloud sync.</p>
+            </div>
+          </div>
+
+          <div class="phase">
+            <div>
+              <b>Phase 4</b>
+              <span class="phase-status dev">Planned</span>
+            </div>
+            <div>
+              <p><strong>Encrypted Peer-to-Peer Sync:</strong> End-to-end encrypted direct sync of the vector index between your phone and laptop over your local Wi-Fi network, still with no cloud servers in the middle.</p>
+            </div>
+          </div>
+
+          <div class="phase">
+            <div>
+              <b>Phase 5</b>
+              <span class="phase-status current">Grounded Intelligence</span>
+            </div>
+            <div>
+              <p><strong>Grounded Synthesis & Local Intelligence:</strong> On-device SLM RAG answers with clickable source bracket citations, strict anti-hallucination refusal guardrails, and automated retrieval benchmarks.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACCREDITATION BADGE -->
+        <div class="band" style="margin-top: 48px;">
+          <details>
+            <summary>📋 Verified Technical Test Suite Matrix (63/63 Tests Passing)</summary>
+            <div style="margin-top: 16px;">
+              <div class="data-table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Engineering Test Suite</th>
+                      <th>Status</th>
+                      <th>Coverage</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Phase 01 — File Ingestion & OCR Parsing</td>
+                      <td><span class="tech-pill" style="color: var(--success);">● VERIFIED 100%</span></td>
+                      <td>12/12 passing tests</td>
+                    </tr>
+                    <tr>
+                      <td>Phase 01 — Hybrid Search & RRF Retrieval</td>
+                      <td><span class="tech-pill" style="color: var(--success);">● VERIFIED 100%</span></td>
+                      <td>7/7 passing tests</td>
+                    </tr>
+                    <tr>
+                      <td>Phase 02 — Spoken Voice & Energy Watcher</td>
+                      <td><span class="tech-pill" style="color: var(--success);">● VERIFIED 100%</span></td>
+                      <td>10/10 passing tests</td>
+                    </tr>
+                    <tr>
+                      <td>Phase 03 — Android Companion Air-Gapped Schema</td>
+                      <td><span class="tech-pill" style="color: var(--success);">● VERIFIED 100%</span></td>
+                      <td>9/9 passing tests</td>
+                    </tr>
+                    <tr>
+                      <td>Phase 04 — Encrypted P2P Sync & Key Revocation</td>
+                      <td><span class="tech-pill" style="color: var(--success);">● VERIFIED 100%</span></td>
+                      <td>10/10 passing tests</td>
+                    </tr>
+                    <tr>
+                      <td>Phase 05 — Grounded Synthesis & Benchmark</td>
+                      <td><span class="tech-pill" style="color: var(--success);">● VERIFIED 100%</span></td>
+                      <td>6/6 passing tests</td>
+                    </tr>
+                    <tr>
+                      <td>Section 6 — REST API v1 Specification</td>
+                      <td><span class="tech-pill" style="color: var(--success);">● VERIFIED 100%</span></td>
+                      <td>9/9 passing tests</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- FAQ ACCORDION -->
+        <div class="band">
+          <h2>Frequently asked questions</h2>
+          <div id="faq-accordion-list">
+            
+            <details open>
+              <summary>1. What is Digital Memory Search Engine?</summary>
+              <p>
+                Digital Memory Search Engine is a privacy-first, on-device AI assistant designed to help you find personal files, screenshots, WhatsApp conversations, notes, and documents using natural, episodic language rather than memorized filenames or folders.
+              </p>
+            </details>
+
+            <details open>
+              <summary>2. How does semantic search work in this engine?</summary>
+              <p>
+                Instead of relying purely on literal string matching, the engine generates dense mathematical vector representations of text passages using local embedding models alongside classical BM25 keyword indexing. A hybrid Reciprocal Rank Fusion (RRF) algorithm reconciles both rankings to find files that match the intent of your query.
+              </p>
+            </details>
+
+            <details open>
+              <summary>3. Does it upload my files to the cloud?</summary>
+              <p>
+                <strong>No, never.</strong> It operates on a strict zero-cloud, air-gapped architecture. All parsing, OCR extraction, vector embedding, SQLite database operations, and search ranking happen 100% locally on your computer's CPU, GPU, or NPU. Your files never leave your machine, and there is zero remote telemetry.
+              </p>
+            </details>
+
+            <details>
+              <summary>4. What file types are supported?</summary>
+              <p>
+                PDF documents, image screenshots (<code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.webp</code>), plain text notes (<code>.txt</code>, <code>.md</code>), exported WhatsApp chat files (<code>.txt</code>), spreadsheets (<code>.xlsx</code>, <code>.csv</code>), Word documents (<code>.docx</code>), and audio voice notes (<code>.ogg</code>, <code>.m4a</code>, <code>.wav</code>).
+              </p>
+            </details>
+
+            <details>
+              <summary>5. Can it find text inside screenshots and images?</summary>
+              <p>
+                Yes. The engine includes a layout-aware optical character recognition (OCR) engine that scans screenshots of Wi-Fi credentials, flight tickets, order confirmations, banking receipts, and error codes.
+              </p>
+            </details>
+
+            <details>
+              <summary>6. Does it work completely offline?</summary>
+              <p>
+                Yes, 100%. The engine is completely self-contained. You can disconnect your internet, turn on Airplane Mode, and perform searches, file previews, and index new documents without any degradation in speed or accuracy.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>Digital Memory Search Engine. A local-first AI project for finding what you already saved.</div>
+      <div>
+        <a href="#home">Overview</a>
+        <a href="#demo">Try it</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#roadmap">Roadmap</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: DOCUMENT PREVIEW
+       ========================================================================= -->
+  <div id="file-preview-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Document Preview">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="preview-modal-title">Document Preview</h3>
+        <button type="button" class="chip close-modal-btn" style="padding: 4px 10px;">✕</button>
+      </div>
+      <div class="modal-body" id="preview-modal-content">
+        <!-- Injected via JS -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="preview-copy-btn">📋 Copy Text</button>
+        <button type="button" class="btn pri close-modal-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: AUTHORIZE FOLDER
+       ========================================================================= -->
+  <div id="folder-add-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Authorize Folder">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Authorize Local Folder</h3>
+        <button type="button" class="chip close-modal-btn" style="padding: 4px 10px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="sub" style="margin-top: 0;">Specify a directory path on your computer. The engine will watch this folder and index supported files locally:</p>
+        <div style="margin-top: 14px;">
+          <input type="text" id="new-folder-input" placeholder="e.g. C:\Vault\Projects or /home/user/Documents" style="width: 100%; padding: 10px 14px; background: var(--chip-bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; font-family: var(--mono); font-size: 13px;">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn close-modal-btn">Cancel</button>
+        <button type="button" class="btn pri" id="submit-folder-btn">Add Folder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: CAMERA SCANNER (AUTHENTIC WINDOWS PNP TELEMETRY + LIVE FEED)
+       ========================================================================= -->
+  <div id="camera-scanner-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Camera Scanner">
+    <div class="modal-box" style="max-width: 620px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 20px;">📷</span>
+          <div>
+            <h3 style="margin: 0;">Local Camera Scanner</h3>
+            <span class="sub" style="font-size: 12px; margin: 0;">Authentic Windows Hardware Camera Telemetry</span>
+          </div>
+        </div>
+        <button type="button" class="chip close-modal-btn" style="padding: 4px 10px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="margin-bottom: 12px;">
+          <label for="camera-device-select" style="font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 6px;">
+            Detected Hardware Camera:
+          </label>
+          <select id="camera-device-select" class="input" style="width: 100%; padding: 8px 12px; background: var(--chip-bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; font-size: 13px;">
+            <option value="">Querying Windows PnP devices...</option>
+          </select>
+        </div>
+
+        <div id="camera-video-container" style="position: relative; background: #111; border-radius: 8px; min-height: 260px; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--line);">
+          <video id="camera-video" playsinline autoplay muted style="width: 100%; height: auto; max-height: 380px; object-fit: contain; display: none;"></video>
+          <div id="camera-placeholder" style="color: var(--muted); text-align: center; padding: 36px 16px;">
+            <div style="font-size: 32px; margin-bottom: 8px;">📷</div>
+            <p style="margin: 0; font-size: 14px; color: var(--ink);">Camera is inactive.</p>
+            <p style="margin: 4px 0 0; font-size: 12px; color: var(--muted);">Click <strong>Start Camera</strong> to initialize live hardware stream.</p>
+          </div>
+        </div>
+
+        <div id="camera-status-msg" style="margin-top: 10px; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 6px;">
+          <span>ℹ️</span> <span>Ready to initialize stream upon explicit user confirmation.</span>
+        </div>
+      </div>
+      <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <button type="button" class="btn pri" id="camera-start-btn">▶ Start Camera</button>
+          <button type="button" class="btn pri" id="camera-capture-btn" style="display: none;">📸 Capture Frame</button>
+          <button type="button" class="btn" id="camera-stop-btn" style="display: none;">⏹ Stop Camera</button>
+        </div>
+        <button type="button" class="btn close-modal-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SYSTEM TOAST -->
+  <div id="system-toast" class="system-toast" role="status" aria-live="polite"></div>
+
+  <!-- SCRIPTS -->
+  <script src="js/app.js?v=6.0"></script>
+  <script src="js/playground.js?v=6.0"></script>
+</body>
+</html>

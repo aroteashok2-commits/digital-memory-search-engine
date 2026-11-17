@@ -1,0 +1,39 @@
+{
+  "agentId": "agent-win-primary",
+  "deviceName": "Windows 11 Desktop Agent",
+  "os": "Windows 11",
+  "isRunning": false,
+  "isPaused": false,
+  "syncMode": "local_only",
+  "filesIndexed": 143,
+  "foldersWatched": 0,
+  "folders": [
+    "C:\\Vault\\Downloads",
+    "C:\\Vault\\Screenshots",
+    "C:\\Vault\\WhatsApp",
+    "C:\\Vault\\Tickets",
+    "C:\\Vault\\Bills",
+    "C:\\Users\\ASUS\\OneDrive\\Desktop",
+    "C:\\Users\\ASUS\\Documents",
+    "C:\\Users\\ASUS\\OneDrive\\Documents",
+    "C:\\Users\\ASUS\\Downloads",
+    "C:\\Users\\ASUS\\OneDrive\\Pictures"
+  ],
+  "batteryStatus": {
+    "hasBattery": false,
+    "percent": 100,
+    "isCharging": true,
+    "isPausedDueToBattery": false
+  },
+  "lastHeartbeat": "2026-11-04T18:00:28.588Z",
+  "progress": {
+    "total": 0,
+    "current": 0,
+    "currentFile": "",
+    "failed": 0,
+    "skipped": 0,
+    "speed": 0,
+    "estimatedRemainingSec": 0,
+    "elapsedMs": 0
+  }
+}
